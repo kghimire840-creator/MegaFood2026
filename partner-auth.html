@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>M Food - Partner Panel</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: radial-gradient(circle at top, #1a1a1a, #000);
+    padding:20px;
+}
+
+/* ===== MAIN BOX ===== */
+.container{
+    width:100%;
+    max-width:500px;
+    background:#111;
+    border-radius:18px;
+    padding:30px;
+    border:1px solid rgba(255,215,0,0.2);
+    box-shadow:0 0 25px rgba(255,215,0,0.15);
+}
+
+/* ===== HEADER ===== */
+.header{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.logo{
+    width:50px;
+    height:50px;
+    border-radius:50%;
+    background:gold;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-weight:bold;
+    margin:0 auto 10px;
+}
+
+.title{
+    color:gold;
+    font-size:22px;
+    font-weight:bold;
+}
+
+.subtitle{
+    color:#aaa;
+    font-size:13px;
+}
+
+/* ===== TABS ===== */
+.tabs{
+    display:flex;
+    background:#1c1c1c;
+    border-radius:50px;
+    padding:5px;
+    position:relative;
+    margin:20px 0;
+}
+
+.tab-btn{
+    flex:1;
+    padding:10px;
+    background:none;
+    border:none;
+    color:#aaa;
+    font-weight:bold;
+    cursor:pointer;
+    z-index:2;
+}
+
+.tab-btn.active{
+    color:black;
+}
+
+.slider{
+    position:absolute;
+    width:50%;
+    height:85%;
+    background:gold;
+    border-radius:50px;
+    top:5px;
+    left:5px;
+    transition:0.3s;
+}
+
+/* ===== FORMS ===== */
+.form{
+    display:none;
+}
+
+.form.active{
+    display:block;
+}
+
+input, select{
+    width:100%;
+    padding:12px;
+    margin:8px 0;
+    border-radius:8px;
+    border:1px solid #333;
+    background:#1a1a1a;
+    color:white;
+}
+
+input:focus, select:focus{
+    border-color:gold;
+    outline:none;
+}
+
+button.submit{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:50px;
+    background:gold;
+    color:black;
+    font-weight:bold;
+    margin-top:10px;
+    cursor:pointer;
+}
+
+/* ===== INPUT ROW ===== */
+.row{
+    display:flex;
+    gap:10px;
+}
+
+/* ===== SECTION TITLE ===== */
+.section{
+    color:gold;
+    font-size:12px;
+    margin:15px 0 5px;
+    letter-spacing:1px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+    <div class="header">
+        <div class="logo">M</div>
+        <div class="title">M FOOD PARTNER</div>
+        <div class="subtitle">Hotel & Restaurant Dashboard</div>
+    </div>
+
+    <!-- TABS -->
+    <div class="tabs">
+        <div class="slider" id="slider"></div>
+        <button class="tab-btn active" onclick="showLogin()">Login</button>
+        <button class="tab-btn" onclick="showRegister()">Register</button>
+    </div>
+
+    <!-- LOGIN -->
+    <div class="form active" id="loginForm">
+        <form action="login.php" method="POST">
+
+            <input type="text" name="businessId" placeholder="Business ID / Email">
+            <input type="password" name="password" placeholder="Password">
+
+            <button class="submit">Login</button>
+        </form>
+    </div>
+
+    <!-- REGISTER -->
+    <div class="form" id="registerForm">
+        <form action="register.php" method="POST">
+
+            <input type="text" name="hotelName" placeholder="Hotel / Restaurant Name">
+            <input type="text" name="ownerName" placeholder="Owner Name">
+
+            <div class="row">
+                <input type="tel" name="phone" placeholder="Phone">
+                <input type="email" name="email" placeholder="Email">
+            </div>
+
+            <div class="section">FOOD TYPE</div>
+            <select name="cuisineType">
+                <option>Fast Food</option>
+                <option>Traditional</option>
+                <option>Bakery</option>
+                <option>Multi Cuisine</option>
+            </select>
+
+            <input type="text" name="address" placeholder="Full Address">
+
+            <div class="section">LEGAL INFO</div>
+
+            <div class="row">
+                <input type="text" name="pan" placeholder="PAN / TAX ID">
+                <input type="text" name="license" placeholder="License No">
+            </div>
+
+            <input type="password" name="password" placeholder="Create Password">
+
+            <button class="submit">Register Business</button>
+        </form>
+    </div>
+
+</div>
+
+<script>
+function showLogin(){
+    document.getElementById("loginForm").classList.add("active");
+    document.getElementById("registerForm").classList.remove("active");
+    document.getElementById("slider").style.left="5px";
+}
+
+function showRegister(){
+    document.getElementById("loginForm").classList.remove("active");
+    document.getElementById("registerForm").classList.add("active");
+    document.getElementById("slider").style.left="50%";
+}
+</script>
+
+</body>
+</html>

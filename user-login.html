@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>M Food - Royal Login</title>
+
+<!-- Firebase SDK (IMPORTANT) -->
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: radial-gradient(circle at top, #2b2b2b, #0d0d0d);
+}
+
+.container{
+    width:100%;
+    max-width:420px;
+    background:#111;
+    border-radius:18px;
+    padding:30px;
+    box-shadow:0 0 30px rgba(255,215,0,0.25);
+    border:1px solid rgba(255,215,0,0.2);
+}
+
+.header{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.logo{
+    width:55px;
+    height:55px;
+    border-radius:50%;
+    background:gold;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-weight:bold;
+    font-size:22px;
+    color:black;
+    margin:auto;
+}
+
+.title{
+    color:gold;
+    font-size:22px;
+    margin-top:10px;
+    font-weight:bold;
+}
+
+.subtitle{
+    color:#aaa;
+    font-size:13px;
+}
+
+/* Tabs */
+.tabs{
+    display:flex;
+    background:#1c1c1c;
+    border-radius:50px;
+    margin:20px 0;
+    padding:5px;
+    position:relative;
+}
+
+.tabs button{
+    flex:1;
+    padding:10px;
+    background:none;
+    border:none;
+    color:#aaa;
+    font-weight:bold;
+    cursor:pointer;
+    z-index:2;
+}
+
+.slider{
+    position:absolute;
+    width:50%;
+    height:85%;
+    background:gold;
+    border-radius:50px;
+    top:5px;
+    left:5px;
+    transition:0.3s;
+}
+
+/* Forms */
+.form{
+    display:none;
+}
+
+.form.active{
+    display:block;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border-radius:8px;
+    border:1px solid #333;
+    background:#1a1a1a;
+    color:white;
+    outline:none;
+}
+
+input:focus{
+    border-color:gold;
+}
+
+button.action{
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    background:gold;
+    border:none;
+    border-radius:50px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+ul{
+    list-style:none;
+    margin-top:15px;
+}
+
+ul li{
+    background:#1a1a1a;
+    color:gold;
+    padding:10px;
+    margin:8px 0;
+    border-radius:10px;
+    border:1px solid rgba(255,215,0,0.3);
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+    <div class="header">
+        <div class="logo">M</div>
+        <div class="title">M FOOD</div>
+        <div class="subtitle">Royal Food Experience</div>
+    </div>
+
+    <!-- TABS -->
+    <div class="tabs">
+        <div class="slider" id="slider"></div>
+        <button onclick="showLogin()">Login</button>
+        <button onclick="showRegister()">Register</button>
+    </div>
+
+    <!-- LOGIN -->
+    <div class="form active" id="loginForm">
+        <input id="loginEmail" type="email" placeholder="Email">
+        <input id="loginPassword" type="password" placeholder="Password">
+        <button class="action" onclick="loginUser()">Login</button>
+
+        <ul>
+            <li>🍔 Royal Burger Deal</li>
+            <li>🍕 Golden Pizza Combo</li>
+            <li>🍗 Chicken Special</li>
+        </ul>
+    </div>
+
+    <!-- REGISTER -->
+    <div class="form" id="registerForm">
+        <input id="regEmail" type="email" placeholder="Email">
+        <input id="regPassword" type="password" placeholder="Password">
+        <button class="action" onclick="registerUser()">Create Account</button>
+
+        <ul>
+            <li>👑 Join M Food Family</li>
+            <li>🔥 Daily Offers</li>
+            <li>🚀 Fast Delivery Access</li>
+        </ul>
+    </div>
+
+</div>
+
+<script>
+// 🔥 FIREBASE CONFIG (YOUR PROJECT)
+const firebaseConfig = {
+  apiKey: "AIzaSyCdI3Hq_W_5DQXYG-hXuT7NsPrVnPe84yc",
+  authDomain: "mfood-96220.firebaseapp.com",
+  projectId: "mfood-96220",
+  storageBucket: "mfood-96220.appspot.com",
+  messagingSenderId: "796565061483",
+  appId: "1:796565061483:web:dfcae7e49a70d9715ad62e"
+};
+
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+
+// TAB SWITCH
+function showLogin(){
+    document.getElementById("loginForm").classList.add("active");
+    document.getElementById("registerForm").classList.remove("active");
+    document.getElementById("slider").style.left="5px";
+}
+
+function showRegister(){
+    document.getElementById("loginForm").classList.remove("active");
+    document.getElementById("registerForm").classList.add("active");
+    document.getElementById("slider").style.left="50%";
+}
+
+// REGISTER
+function registerUser(){
+    let email = document.getElementById("regEmail").value;
+    let password = document.getElementById("regPassword").value;
+
+    auth.createUserWithEmailAndPassword(email, password)
+    .then(() => {
+        alert("Account Created 👑");
+    })
+    .catch(err => alert(err.message));
+}
+
+// LOGIN
+function loginUser(){
+    let email = document.getElementById("loginEmail").value;
+    let password = document.getElementById("loginPassword").value;
+
+    auth.signInWithEmailAndPassword(email, password)
+    .then(() => {
+        alert("Login Success 🚀");
+        window.location.href = "dashboard.html";
+    })
+    .catch(err => alert(err.message));
+}
+</script>
+
+</body>
+</html>

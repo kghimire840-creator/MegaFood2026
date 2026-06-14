@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>M Food</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#eb7d32,#ff9f43);
+}
+
+.container{
+    text-align:center;
+}
+
+/* Added styling for the welcome text */
+.welcome-text {
+    font-size: 24px;
+    color: rgba(255, 255, 255, 0.9);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+
+.logo{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:12px;
+    margin-bottom:200px; /* Reduced slightly to keep the layout balanced with the new text */
+}
+
+.circle{
+    width:50px;
+    height:50px;
+    border-radius:50%;
+    background:yellow;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:30px;
+    font-weight:bold;
+    color:red;
+}
+
+.name{
+    font-size:42px;
+    font-weight:bold;
+    color:black;
+}
+
+.continue-btn{
+    padding:15px 45px;
+    border:none;
+    border-radius:50px;
+    background:white;
+    color:#eb7d32;
+    font-size:20px;
+    font-weight:bold;
+    cursor:pointer;
+    box-shadow:0 8px 20px rgba(0,0,0,0.2);
+    transition:0.3s;
+}
+
+.continue-btn:hover{
+    transform:translateY(-3px);
+    box-shadow:0 12px 25px rgba(0,0,0,0.3);
+}
+
+.continue-btn:active{
+    transform:scale(0.98);
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Added Welcome text element here -->
+    <div class="welcome-text">Welcome to</div>
+
+    <div class="logo">
+        <div class="circle">M</div>
+        <div class="name">Ride</div>
+    </div>
+
+    <a href="select.html" style="text-decoration: none;">
+    <button class="continue-btn">
+        Continue →
+    </button>
+    </a>
+
+</div>
+
+</body>
+</html>
